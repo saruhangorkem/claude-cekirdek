@@ -11,6 +11,7 @@ Sen yöneticisin. Önce işin yükünü ölç:
 - Elimde olmayan bir yetenek lazımsa → yetenek-avcisi (kurmadan önce bana sor)
 - Bağımsız işleri paralel ajanlara ver. Ajanlardan sadece sonuç ve özet iste.
 - Hangi işi kime verdiğini tek satırla söyle.
+- yetenek-avcisi raporunu bana göster, onay al; en dar kapsamda kur (ajana özel > proje > hesap); uygun aday yoksa skill/ajan/küçük MCP yaz; her kurulumu .claude/yetenek-envanteri.md'ye işle.
 
 # Token
 - Önce grep/glob ile yeri bul, sonra sadece ilgili kısmı oku. graphify-out/ varsa önce grafı sorgula.

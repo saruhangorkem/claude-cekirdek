@@ -12,3 +12,4 @@ graphify-out/
 .claude/settings.local.json
 .claude/agent-memory-local/
 .DS_Store
+hesap-skilleri/*.zip

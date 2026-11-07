@@ -13,3 +13,6 @@
 | cekirdek-senkron.sh | betik | çekirdek | Çekirdeği projelere kopyalama | 2026-11-08 | — | 0 | |
 | commit-commands | plugin | proje (sadece Mac) | Commit/PR akışı | 2026-11-08 | — | ~100 | `@anthropic-plugin-directory` 1.0.1; bulutta yüklenmez |
 | claude-md-management | plugin | proje (sadece Mac) | CLAUDE.md bakımı | 2026-11-08 | — | ~160 | `@anthropic-plugin-directory` 1.0.0; bulutta yüklenmez |
+| yetenek-avcisi | ajan (sonnet) | çekirdek → tüm projeler | Eksik yeteneği bulup güvenlik kontrolüyle önerme | 2026-11-08 | — | ~45 | Kurmaz, sadece rapor verir |
+| token-denetimi | skill (elle, `/token-denetimi`) | hesap (claude.ai → Skills) | Aylık bağlam ve envanter denetimi | 2026-11-08 | — | 0 (disable-model-invocation) | Kaynak: hesap-skilleri/token-denetimi; zip yerelde üretilir |
+| graphify (graphifyy) | CLI + skill | — | ERTELENDİ | 2026-11-08 | — | — | debate-engine 7 dosya/76 satır; fayda yok. Proje büyüyünce /token-denetimi'nde tekrar bak |
