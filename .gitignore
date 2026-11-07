@@ -1,0 +1,14 @@
+# Secrets (G5)
+.env
+.env.*
+*.pem
+# Generated / large (G5)
+graphify-out/
+*.mp3
+*.wav
+*.m4a
+# Local backups and local-only Claude files
+.claude/yedek-*/
+.claude/settings.local.json
+.claude/agent-memory-local/
+.DS_Store
