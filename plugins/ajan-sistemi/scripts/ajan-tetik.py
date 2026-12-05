@@ -11,6 +11,6 @@ pattern = r"sub[\s-]?agent|alt[\s-]?ajan|ajan sistem|ajanlar[ıi]? kullan|ajanla
 if re.search(pattern, prompt, re.IGNORECASE):
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "UserPromptSubmit",
-        "additionalContext": "User explicitly asked for the sub-agent system: delegate this request per the routing in .claude/rules/cekirdek.md, small tasks included, announce each delegation with the 🔀 line, and send important outputs to yargic."
+        "additionalContext": "User explicitly asked for the sub-agent system: delegate this request per the Ajan Sistemi routing rules, small tasks included, announce each delegation with the 🔀 line, and send important outputs to yargic."
     }}))
 sys.exit(0)

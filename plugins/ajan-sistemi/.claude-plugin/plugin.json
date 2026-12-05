@@ -1,0 +1,19 @@
+{
+  "name": "ajan-sistemi",
+  "displayName": "Ajan Sistemi",
+  "version": "2.0.0",
+  "description": "Self-improving sub-agent system for Claude Code: cheap-model delegation, an independent judge, a skill forge, per-project lessons and measured token savings.",
+  "author": {
+    "name": "Saruhan Türköz",
+    "url": "https://github.com/saruhangorkem"
+  },
+  "repository": "https://github.com/saruhangorkem/claude-cekirdek",
+  "license": "MIT",
+  "keywords": [
+    "subagents",
+    "orchestration",
+    "token-efficiency",
+    "llm-as-judge",
+    "self-improving"
+  ]
+}

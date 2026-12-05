@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Stop + SubagentStop hook: per-session token and cost accounting for the sub-agent system.
 
-Writes .claude/olcum/oturumlar/<session_id>.json and, when new sub-agents finished in this turn,
+Writes ${CLAUDE_PLUGIN_DATA}/projeler/<project>/oturumlar/<session_id>.json (outside the repo) and,
+when new sub-agents finished in this turn,
 shows the user a one-line summary via systemMessage. Never blocks; any error exits 0 silently.
 
 Savings model (deliberately conservative): for each sub-agent request, remove the agent's start-up
@@ -17,6 +18,9 @@ import sys
 import tempfile
 from datetime import datetime
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ortak  # noqa: E402
+
 FAMILIES = ("opus", "sonnet", "haiku", "fable", "mythos")
 NUM = ("inp", "cw", "cw1h", "cr", "out")
 
@@ -26,9 +30,9 @@ def family(model):
     return next((f for f in FAMILIES if f in m), None)
 
 
-def load_prices(proj):
+def load_prices():
     try:
-        with open(os.path.join(proj, ".claude", "olcum", "fiyatlar.json")) as f:
+        with open(os.path.join(ortak.plugin_root(), "fiyatlar.json")) as f:
             return json.load(f)
     except Exception:
         return {}
@@ -132,12 +136,12 @@ def main():
         inp = json.load(sys.stdin)
     except ValueError:
         return
-    proj = os.environ.get("CLAUDE_PROJECT_DIR") or inp.get("cwd") or os.getcwd()
+    proj = ortak.project_dir(inp)
     sid, tp = inp.get("session_id"), inp.get("transcript_path")
     if not sid or not tp:
         return
     tp = os.path.expanduser(tp)
-    outdir = os.path.join(proj, ".claude", "olcum", "oturumlar")
+    outdir = os.path.join(ortak.project_data(proj), "oturumlar")
     os.makedirs(outdir, exist_ok=True)
     path = os.path.join(outdir, f"{sid}.json")
     lock_path = os.path.join(tempfile.gettempdir(), f"olcum-{sid}.lock")
@@ -154,11 +158,11 @@ def main():
         if inp.get("hook_event_name") == "SubagentStop":
             atp = inp.get("agent_transcript_path")
             key = os.path.basename(atp) if atp else f"agent-{inp.get('agent_id')}.jsonl"
-            types[key] = inp.get("agent_type") or "?"
+            types[key] = ortak.short_agent(inp.get("agent_type"))
             if atp:
                 state["ajan_klasoru"] = os.path.dirname(os.path.expanduser(atp))
         else:
-            prices = load_prices(proj)
+            prices = load_prices()
             all_reqs = read_requests(tp)
             main_reqs = [r for r in all_reqs if not r["side"]]
             side_reqs = [r for r in all_reqs if r["side"]]  # older versions: sidechains inline
@@ -172,7 +176,7 @@ def main():
                 if reqs:
                     key = os.path.basename(fp)
                     agents[key] = summarize(reqs, prices, main_fam)
-                    agents[key]["ajan"] = types.get(key, "?")
+                    agents[key]["ajan"] = types.get(key, "(sürüyor)")
             if side_reqs:
                 agents["satir-ici"] = summarize(side_reqs, prices, main_fam)
                 agents["satir-ici"]["ajan"] = "?"
@@ -180,7 +184,7 @@ def main():
             sub_cost = sum(a["maliyet"] for a in agents.values())
             sub_cf = sum(a.get("ana_modelde", 0) for a in agents.values())
             state.update({
-                "proje": os.path.basename(os.path.abspath(proj)),
+                "proje": ortak.project_name(proj),
                 "son": datetime.now().isoformat(timespec="seconds"),
                 "ana": main,
                 "ajanlar": agents,
