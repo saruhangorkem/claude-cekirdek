@@ -3,7 +3,8 @@
 # Usage: cekirdek-senkron.sh <project-dir> [--site]
 #   --site  also install site-only extras (ekler/site/agents, e.g. tarayici-testci)
 # Core location: $CEKIRDEK_DIR, else ~/Desktop/claude_gelisim, else a fresh clone of saruhangorkem/claude-cekirdek.
-# Never overwrites project-only files (CLAUDE.md, oturum-basi.sh if present, yetenek-envanteri.md, agent-memory).
+# Never overwrites project-only files (CLAUDE.md, oturum-basi.sh if present, yetenek-envanteri.md, agent-memory,
+# gelisim/ logs, olcum/oturumlar/ measurements).
 # Changed files are backed up to <project>/.claude/yedek-YYYYMMDD/ first.
 set -euo pipefail
 
@@ -36,6 +37,12 @@ echo "Core: $core -> $proj"
 copy "$core/.claude/rules/cekirdek.md"             ".claude/rules/cekirdek.md"
 for f in "$core"/.claude/agents/*.md; do copy "$f" ".claude/agents/$(basename "$f")"; done
 copy "$core/.claude/hooks/test-filtre.sh"          ".claude/hooks/test-filtre.sh"
+copy "$core/.claude/hooks/olcum.py"                ".claude/hooks/olcum.py"
+copy "$core/.claude/hooks/ajan-tetik.py"           ".claude/hooks/ajan-tetik.py"
+copy "$core/.claude/scripts/olcum-rapor.py"        ".claude/scripts/olcum-rapor.py"
+copy "$core/.claude/olcum/fiyatlar.json"           ".claude/olcum/fiyatlar.json"
+copy "$core/.claude/gelisim/oneriler.md"           ".claude/gelisim/oneriler.md" only-if-missing
+copy "$core/.claude/gelisim/degerlendirmeler.jsonl" ".claude/gelisim/degerlendirmeler.jsonl" only-if-missing
 copy "$core/.claude/hooks/oturum-basi.sh"          ".claude/hooks/oturum-basi.sh" only-if-missing
 copy "$core/.claude/scripts/cekirdek-senkron.sh"   ".claude/scripts/cekirdek-senkron.sh"
 if [ -d "$core/.claude/skills" ]; then
@@ -72,11 +79,11 @@ if merged != proj:
         json.dump(merged, f, indent=2, ensure_ascii=False); f.write("\n")
     print("  updated: .claude/settings.json (merged)")
 PY
-chmod +x "$proj"/.claude/hooks/*.sh "$proj/.claude/scripts/cekirdek-senkron.sh"
+chmod +x "$proj"/.claude/hooks/*.sh "$proj"/.claude/hooks/*.py "$proj/.claude/scripts/cekirdek-senkron.sh" "$proj/.claude/scripts/olcum-rapor.py"
 
 # .gitignore lines (G5 + local-only Claude files).
 gi="$proj/.gitignore"; touch "$gi"
-for line in .env '.env.*' '*.pem' graphify-out/ '*.mp3' '*.wav' '*.m4a' '.claude/yedek-*/' .claude/settings.local.json .claude/agent-memory-local/; do
+for line in .env '.env.*' '*.pem' __pycache__/ graphify-out/ '*.mp3' '*.wav' '*.m4a' '.claude/yedek-*/' .claude/settings.local.json .claude/agent-memory-local/; do
   grep -qxF -- "$line" "$gi" || { echo "$line" >> "$gi"; echo "  .gitignore += $line"; }
 done
 

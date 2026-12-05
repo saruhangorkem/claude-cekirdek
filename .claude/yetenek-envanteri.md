@@ -16,3 +16,9 @@
 | yetenek-avcisi | ajan (sonnet) | çekirdek → tüm projeler | Eksik yeteneği bulup güvenlik kontrolüyle önerme | 2026-11-08 | — | ~45 | Kurmaz, sadece rapor verir |
 | token-denetimi | skill (elle, `/token-denetimi`) | hesap (claude.ai → Skills) | Aylık bağlam ve envanter denetimi | 2026-11-08 | — | 0 (disable-model-invocation) | Kaynak: hesap-skilleri/token-denetimi; zip yerelde üretilir |
 | graphify (graphifyy) | CLI + skill | — | ERTELENDİ | 2026-11-08 | — | — | debate-engine 7 dosya/76 satır; fayda yok. Proje büyüyünce /token-denetimi'nde tekrar bak |
+| yargic | ajan (opus, proje hafızası) | çekirdek → tüm projeler | Önemli çıktıları kabulden önce puanlar; dersleri ajan hafızalarına yazar | 2026-12-06 | — | ~45 | Kayıt: .claude/gelisim/degerlendirmeler.jsonl |
+| skill-ustasi | ajan (sonnet, proje hafızası) | çekirdek → tüm projeler | Tekrar eden işi skill ya da uzman ajana çevirir | 2026-12-06 | — | ~40 | Yazdıklarını yargic test eder |
+| gelistirici | ajan (sonnet, proje hafızası) | çekirdek → tüm projeler | Haftalık/`/gelistir` gelişim turu, öneri listesi | 2026-12-06 | — | ~50 | Çıktı: .claude/gelisim/oneriler.md |
+| olcum.py | Stop + SubagentStop hook | çekirdek → tüm projeler | Model bazlı token/maliyet/tasarruf ölçümü, tur sonu bildirimi | 2026-12-06 | — | 0 | Çıktı: .claude/olcum/oturumlar/ |
+| ajan-tetik.py | UserPromptSubmit hook | çekirdek → tüm projeler | "sub agent sistemini kullan" denince dağıtımı zorlar | 2026-12-06 | — | ~45 (sadece tetiklenince) | |
+| /olcum, /gelistir | skill (elle) | çekirdek → tüm projeler | Rapor ve gelişim turu komutları | 2026-12-06 | — | 0 (disable-model-invocation) | |
