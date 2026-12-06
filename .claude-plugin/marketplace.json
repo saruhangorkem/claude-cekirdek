@@ -1,0 +1,15 @@
+{
+  "name": "saruhangorkem",
+  "description": "Saruhan Türköz's Claude Code plugins: a self-improving, token-efficient sub-agent system.",
+  "owner": {
+    "name": "Saruhan Türköz",
+    "url": "https://github.com/saruhangorkem"
+  },
+  "plugins": [
+    {
+      "name": "ajan-sistemi",
+      "source": "./plugins/ajan-sistemi",
+      "description": "Self-improving sub-agent system for Claude Code: cheap-model delegation, an independent judge, a skill forge, per-project lessons and measured token savings."
+    }
+  ]
+}

@@ -13,3 +13,4 @@ graphify-out/
 .claude/agent-memory-local/
 .DS_Store
 hesap-skilleri/*.zip
+__pycache__/

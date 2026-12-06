@@ -1,0 +1,9 @@
+{
+  "_not": "USD per million tokens, API list prices (platform.claude.com/docs/en/about-claude/pricing, Dec 2026). Subscription limits roughly follow the same ratios. Edit when prices change.",
+  "opus":   {"in": 4.0,  "cw": 5.0,   "cr": 0.20, "out": 20.0},
+  "sonnet": {"in": 2.0,  "cw": 2.5,   "cr": 0.10, "out": 10.0},
+  "haiku":  {"in": 0.10, "cw": 0.125, "cr": 0.01, "out": 0.50, "uzun_esik": 100000,
+             "uzun": {"in": 0.50, "cw": 0.625, "cr": 0.05, "out": 2.50}},
+  "fable":  {"in": 8.0,  "cw": 10.0,  "cr": 0.20, "out": 40.0},
+  "mythos": {"in": 8.0,  "cw": 10.0,  "cr": 0.20, "out": 40.0}
+}

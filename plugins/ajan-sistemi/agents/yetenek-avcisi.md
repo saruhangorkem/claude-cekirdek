@@ -28,3 +28,6 @@ CLI aracı > skill > ajana özel (mcpServers) MCP > proje kapsamlı MCP > global
 ## Rapor formatı
 | aday | tür | kaynak | yıldız/kurulum | güncellik | güvenlik notu | tahmini token maliyeti | kurulum komutu (en dar kapsam, sabit sürüm) |
 En iyi 1-3 aday ve bir öneri. Hiçbir şey uygun değilse: "Oluşturalım" de ve skill mi, MCP mi, ajan mı gerektiğini yaz.
+
+## Öğrenme
+Başlangıçta sana bu projede öğrenilmiş dersler ve bir `ders` komutu verilir. Dersleri uygula; tekrar işe yarayacak yeni bir şey öğrendiysen o komutla tek satır kaydet.
